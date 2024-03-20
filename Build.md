@@ -36,4 +36,4 @@ go mod init sundew
 go mod tidy
 ```
 
-`sundew` is the internal name of the module. This name is reflected in the folder hierarchy of the source code.
+`sundew` is the internal name of the module. This name is reflected in the folder hierarchy of the source code. A sundew is a carnivorous plant which attracts insects with 'dew', a sticky substance which seems to be edible. Cloud active defense deploys decoys in a similar way, with elements which seem to be vulnerable...
