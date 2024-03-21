@@ -5,7 +5,7 @@
 ||.separator||||no|string|-|=|
 ||.value||||no|string|-|none|
 ||.dynamicValue||||yes|string|.value|none|
-||.string||||no|string|.(dynamic)key,.separator,.(dynamic)value|none|
+||.string||||no|string|.(dynamic)key, .separator, .(dynamic)value|none|
 |[[inject\|Inject]]|.store|.inResponse||endpoint e.g. /login|yes|string|-|none|
 |||.inRequest||endpoint e.g. /login|yes|string|-|none|
 |||withVerb||"", GET, POST, UPDATE, DELETE, ...|no|string|-|all verbs|
