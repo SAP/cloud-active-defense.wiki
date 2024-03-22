@@ -34,8 +34,8 @@ These tables summarize all supported configuration operations for decoys. Please
 |---|---|---|---|---|---|---|---|
 |.seek|.inRequest||endpoint e.g. /login|yes|string|-|none|
 ||.inResponse||endpoint e.g. /login|yes|string|-|none|
-||withVerb||"", GET, POST, UPDATE, DELETE, ...|no|string|-|all verbs|
-|||.in|cookie, header, url, getParam, postParam, payload|no|string|-|Mandatory|
+||.withVerb||"", GET, POST, UPDATE, DELETE, ...|no|string|-|all verbs|
+||.in||cookie, header, url, getParam, postParam, payload|no|string|-|Mandatory|
 |[[.alert\|Alert]]|.severity||LOW, MEDIUM, HIGH|no|string|-|Mandatory|
 ||.whenSeen||true, false|no|bool|-|false|
 ||.whenComplete||true, false|no|bool|-|false|
