@@ -139,9 +139,9 @@ The `value` corresponds to the value of the key. The value is treated as a regul
 ## in
 
 Specifies where to search for the key. Supports: `cookie`, `header`, `url`, `getParam`, `postParam`, `payload`.
-  * cookie: straightforward, will search for a cookie having the proper key
-  * header: straightforward, will search for a header having the proper key
-  * getParam: GET parameters are in the form path?param1=value1&param2=value2. The proper parameter name and value will be matched. Note that this will work only if your application uses GET parameters, for REST APIs use `url` instead.
-  * postParam: POST parameters are in the form param1=value1&param2=value2. The proper parameter name and value will be matched. Note that this will work only if your application uses POST parameters, for json payloads use `payload` instead.
-  * url: for the URL, the content of the key will be ignored, only the content defined in the value will be matched against the full requested path.
-  * payload: at the moment, the payload will be queried for key=value. We plan to ignore the key just like with the url in a future commit.
+  * **cookie**: straightforward, will search for a cookie having the proper key
+  * **header**: straightforward, will search for a header having the proper key
+  * **getParam**: GET parameters are in the form path?param1=value1&param2=value2. The proper parameter name and value will be matched. Note that this will work only if your application uses GET parameters, for REST APIs use `url` instead.
+  * **postParam**: POST parameters are in the form param1=value1&param2=value2. The proper parameter name and value will be matched. Note that this will work only if your application uses POST parameters, for json payloads use `payload` instead.
+  * **url**: for the URL, the content of the key will be ignored, only the content defined in the value will be matched against the full requested path.
+  * **payload**: at the moment, the payload will be queried for key=value. We plan to ignore the key just like with the url in a future commit.
