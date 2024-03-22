@@ -4,7 +4,7 @@
     * [[Decoy]]
     * [[Inject]]
     * [[Detect]]
-    * [[Alert]]
+      * [[Alert|Detect#alert]]
     * [[Dos and don'ts|DosAndDonts]]
     * [[Summary|DecoyStructureSummary]]
     * [[Examples]]    
