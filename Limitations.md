@@ -2,6 +2,6 @@ Cloud active defense is compiled from Go into WASM. WASM is considered embedded 
 
 Envoy cannot read from the file system. To fetch data at runtime, you have to rely on a solution such as performing an asynchronous HTTP call.
 
-There might be some side effect depending on the order in which you apply decoys. For example, if you replace some HTML content with something else, and that another decoy uses the original HTML content in its 'inject' regular expression, the second one might not trigger.
+There might be some side effect depending on the order in which you apply decoys. For example, if you replace some HTML content with something else, and that a second decoy uses the original HTML content in its 'inject' regular expression, that second one might not trigger.
 
 Decoy injection and detection is quick for a few tokens, but it might occur some performance overhead if you use a large number of decoys at the same time. We did not test this extensively so your feedback is welcome!
