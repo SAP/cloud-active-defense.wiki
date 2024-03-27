@@ -34,7 +34,11 @@ Filters requests to scan to only the selected operations. If not specified, all 
 
 ## in
 
-Specifies where to search. Supported values are: `cookie`, `header`, `url`, `getParam`, `postParam` and `payload`. If you know that you are expecting POST parameters, it is more efficient to search in `postParam` specifically rather than in `payload` (even if the latter will work).
+Specifies where to search. Supported values are: `cookie`, `header`, `url`, `getParam`, `postParam` and `payload`.
+
+### payload vs postParam
+
+If you expect POST parameters, it is more efficient to search in `postParam` specifically rather than in `payload`. Searching in `payload` will work, but will be less efficient. Also, if you use `payload`, the injected value won't show up in the alert (this is due to a technical limitation that we then don't have a clear terminator for the value).
 
 # alert
 
