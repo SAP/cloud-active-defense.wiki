@@ -34,7 +34,7 @@ Filters requests to scan to only the selected operations. If not specified, all 
 
 ## in
 
-Specifies where to search. Supported values are: `cookie`, `header`, `url`, `getParam`, `postParam` and `payload`.
+Specifies where to search. Supported values are: `cookie`, `header`, `url`, `getParam`, `postParam` and `payload`. Please note that since headers can be sent differently depending on browsers and servers (e.g. Content-Type vs content-type), we convert all names to lowercase. As such, use only lowercase for your detection keys for headers.
 
 ### payload vs postParam
 
