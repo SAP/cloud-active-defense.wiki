@@ -6,12 +6,13 @@ Cloud active defense is about blending deceptive decoys into web applications, a
 
 Decoys are powerful but can also break the UI if used without care. The following sections detail how to properly create decoys.
 
-  * Main
-    * [[General structure|GeneralDecoyStructure]]: The main flow of decoys: inject, detect, alert.
+  * [[General structure|GeneralDecoyStructure]]: The main flow of decoys: inject, detect, alert.
+  * Decoy management
     * [[Decoy]]: What makes a decoy
     * [[Inject]]: How injection (url, headers, cookies, body) of decoys works
     * [[Detect]]: How detection works
     * [[Alert|Detect#alert]]: When and how to alert to the console
+      * [[Session config|Configuration]]: How to feed alerts with authentication details
 
   * [[Dos and don'ts|DosAndDonts]]: What makes a good decoy, what makes a bad decoy, what can break
   * [[Summary|DecoyStructureSummary]]: All configuration options at a glance
