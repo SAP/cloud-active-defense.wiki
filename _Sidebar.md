@@ -5,6 +5,7 @@
     * [[Inject]]
     * [[Detect]]
       * [[Alert|Detect#alert]]
+    * [[Alert management|Alert]]
     * [[Dos and don'ts|DosAndDonts]]
     * [[Summary|DecoyStructureSummary]]
     * [[Examples]]    
