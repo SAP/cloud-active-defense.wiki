@@ -28,7 +28,12 @@ Use `withVerb` to filter only certain requests for injection. If you don't speci
 
 # as
 
-`as` specifies where the injection should happen. Supported options are: `body`,`header` and `cookie`. In practice, `cookie` is just a HTTP header, but since it has a special purpose compared to the other headers, it has its own keyword. This keyword is mandatory (if you try to inject something).
+`as` specifies where the injection should happen. Supported options are: `body`,`header` and `cookie`. This keyword is mandatory (if you try to inject something).
+  * In practice, `cookie` is just a HTTP header, but since it has a special purpose compared to the other headers, it has its own keyword.
+  * Envoy supports pseudo-headers, these can be manipulated as any other headers. These include:
+    * `:status` : the returned status code (200, 404...)
+    * `:path` : the URL path
+    * `:method` : the request verb (GET, POST...)
 
 # at
 
