@@ -36,6 +36,11 @@ Filters requests to scan to only the selected operations. If not specified, all 
 
 Specifies where to search. Supported values are: `cookie`, `header`, `url`, `getParam`, `postParam` and `payload`. Please note that since headers can be sent differently depending on browsers and servers (e.g. Content-Type vs content-type), we convert all names to lowercase. As such, use only lowercase for your detection keys for headers.
 
+Envoy supports pseudo-headers, these can be used for detection as any other headers. These include:
+  * `:status` : the returned status code (200, 404...)
+  * `:path` : the URL path (equivalent to using the `url` type)
+  * `:method` : the requested verb
+
 ### payload vs postParam
 
 If you expect POST parameters, it is more efficient to search in `postParam` specifically rather than in `payload`. Searching in `payload` will work, but will be less efficient. Also, if you use `payload`, the injected value won't show up in the alert (this is due to a technical limitation that we then don't have a clear terminator for the value).
