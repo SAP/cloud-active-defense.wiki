@@ -1,8 +1,9 @@
 Upon start, cloud active defense will perform two types of operations:
 
 # config update
-Every second, Envoy will send a `GET /CHANGE/ME` request to **configmanager**. **Configmanager** expects a path in the form `/namespace/application` and will return `cad-namespace-application.json` or, if not found, `cad-default.json`.
-This means that the default config file will always be returned.
+Every second, Envoy will send a `GET /CHANGE/ME` request to **configmanager**. **Configmanager** expects a path in the form `/namespace/application`.
+  * configmanager will return `cad-namespace-application.json` or, if not found, `cad-default.json`. This means that the default config file will always be returned if you're running in docker-compose.
+  * configmanager will append to the returned decoy config the content of `session-namespace-application.json` or, if not found, `session-default.json`. This session configuration is used to provide extra metadata to authenticated alerts. Details on how to configure this session file can be found in the [[Alert Configuration|Alert#alert-configuration]] section.
 
 If the config is different from what was last read, Envoy will load the new config and print on the console 'read new config'.
 
@@ -25,6 +26,9 @@ Every time a request is received, Envoy will call several events, in this order.
 4. onHttpResponseBody (if exists):
     - uses global context to verify 'inResponse' detect rules for http response body
     - **used global context to inject 'inResponse' body decoys**
+
+5. onHttpStreamDone:
+    - **for all decoys that triggered detection, send the related alerts.**
 
 # going further
 Proxywasm [sdk](https://github.com/tetratelabs/proxy-wasm-go-sdk)
