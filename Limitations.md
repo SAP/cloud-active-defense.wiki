@@ -5,3 +5,5 @@ Envoy cannot read from the file system. To fetch data at runtime, you have to re
 There might be some side effect depending on the order in which you apply decoys. For example, if you replace some HTML content with something else, and that a second decoy uses the original HTML content in its 'inject' regular expression, that second one might not trigger.
 
 Decoy injection and detection is quick for a few tokens, but it might occur some performance overhead if you use a large number of decoys at the same time. We did not test this extensively so your feedback is welcome!
+
+Since alerts wait for the application server to send its reply, then preventing the application to reply to Envoy can also prevent a potential alert from being sent. We think that it's a risk worth taking in exchange of more useful alerts.
