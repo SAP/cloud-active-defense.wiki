@@ -36,6 +36,32 @@ go mod init sundew
 go mod tidy
 ```
 
+# Run tests
+
+To run the tests, run these commands:
+```
+cd cloud-active-defense/tests
+./runtests.sh
+```
+
+The tests rely on `curl` and on `docker-compose`, make sure you have these installed on your system.
+
+The main test script will do the following:
+  * re-build the docker images with some modifications for test purposes
+    * such as running configmanager as root to allow the overwriting of config files
+  * run cloud active defense in demo mode
+  * run all tests located in tests/tests
+  * display a PASS or FAIL message for each of these tests
+  * stop the application
+
+Individual tests should be stored in tests/tests. They should all follow the same pattern:
+  * perform some action, such as "modify the decoy config" and "visit a certain URL"
+  * check for proper injection in the curl output
+  * check for proper detection / alerting in the docker logs
+  * output PASS or FAIL
+
+Check `check-default-config.sh` for how to deal with testing injection. Check `detectURL.sh` for how to deal with testing detection.
+
 # Trivia
 
 `sundew` is the internal name of the module. This name is reflected in the folder hierarchy of the source code. A sundew is a carnivorous plant which attracts insects with 'dew', a sticky substance which seems to be edible. Cloud active defense deploys decoys in a similar way, with elements which seem to be vulnerable...
