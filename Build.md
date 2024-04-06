@@ -38,10 +38,12 @@ go mod tidy
 
 # Run tests
 
-To run the tests, run these commands:
+## Basic tests
+
+To run the basic tests, run these commands:
 ```
 cd cloud-active-defense/tests
-./runtests.sh
+./runTests.sh
 ```
 
 The tests rely on `curl` and on `docker-compose`, make sure you have these installed on your system.
@@ -49,6 +51,7 @@ The tests rely on `curl` and on `docker-compose`, make sure you have these insta
 The main test script will do the following:
   * re-build the docker images with some modifications for test purposes
     * such as running configmanager as root to allow the overwriting of config files
+    * such as exposing myapp on port 3000 for direct access
   * run cloud active defense in demo mode
   * run all tests located in tests/tests
   * display a PASS or FAIL message for each of these tests
@@ -60,7 +63,17 @@ Individual tests should be stored in tests/tests. They should all follow the sam
   * check for proper detection / alerting in the docker logs
   * output PASS or FAIL
 
-Check `check-default-config.sh` for how to deal with testing injection. Check `detectURL.sh` for how to deal with testing detection.
+Check `check-default-config.sh` for how to deal with testing injection. Check `detectURL.sh` for how to deal with testing detection. You can use the file TEMPLATE.txt as inspiration.
+
+## Stress tests
+
+To run the stress tests, run these commands:
+```
+cd cloud-active-defense/tests
+./runStressTests.sh
+```
+
+Stress tests work exactly like basic tests, they are stored in `/tests/stress`
 
 # Trivia
 
