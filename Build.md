@@ -46,7 +46,12 @@ cd cloud-active-defense/tests
 ./runTests.sh
 ```
 
-The tests rely on `curl` and on `docker-compose`, make sure you have these installed on your system.
+The tests rely on `curl` , `uuidgen` and `docker-compose`, make sure you have these installed on your system.
+```
+apt install curl -y
+apt install uuid-runtime -y
+apt install docker-compose -y
+```
 
 The main test script will do the following:
   * re-build the docker images with some modifications for test purposes
