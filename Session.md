@@ -17,7 +17,7 @@ The `in` key defines where to look for the session token. Supported values are '
 
 # Key
 
-The `key` key is used to specify the name of the cookie or request header where the session token is stored.
+The `key` key is used to specify the name of the cookie or request header where the session token is stored. This value is case sensitive.
 
 If the 'session' is configured, then if a session token is found when a decoy is triggered, that information will be displayed in the alert. Be careful though: there is no way for the solution to know whether a session token is valid or not. This means that if an attacker sends a forged token, the content of this token will be displayed in the alert even if the session is invalid.
 
