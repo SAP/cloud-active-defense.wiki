@@ -1,5 +1,9 @@
   * [[Home]]
-  * User Guide
+  * Main Configuration guide
+    * [[Session]]
+    * [[Username]]
+    * [[Server]]
+  * Decoy Configuration guide
     * [[General structure|GeneralDecoyStructure]]
     * [[Decoy]]
     * [[Inject]]
