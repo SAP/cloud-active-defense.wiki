@@ -1,11 +1,11 @@
 Upon start, cloud active defense will perform two types of operations:
 
 # config update
-Every second, Envoy will send a `GET /CHANGE/ME` request to **configmanager**. **Configmanager** expects a path in the form `/namespace/application`.
+Every second, Envoy will send a `GET /CHANGE/ME` request to **configmanager** (in docker-compose). **Configmanager** expects a path in the form `/namespace/application`. This path is properly specified when deploying to kubernetes.
   * configmanager will return `cad-namespace-application.json` or, if not found, `cad-default.json`. This means that the default config file will always be returned if you're running in docker-compose.
-  * configmanager will append to the returned decoy config the content of `session-namespace-application.json` or, if not found, `session-default.json`. This session configuration is used to provide extra metadata to authenticated alerts. Details on how to configure this session file can be found in the [[Alert Configuration|Alert#alert-configuration]] section.
+  * configmanager will append to the returned decoy config the content of `config-namespace-application.json` or, if not found, `config-default.json`. This means that the default config file will always be returned if you're running in docker-compose.
 
-If the config is different from what was last read, Envoy will load the new config and print on the console 'read new config'.
+If the config content is different from what was last read, Envoy will load the new config and print on the console 'read new config'.
 
 # request processing
 Every time a request is received, Envoy will call several events, in this order. The standard flow is highlighted in **bold**:
