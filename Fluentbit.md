@@ -67,3 +67,29 @@ Filter(s) that process logs between input and output stages.
 
 **Key_Name log**:
    - Specifies the key within the log record to apply the parser to. `log` is the key where the data to be parsed is located.
+
+## parsers.conf
+
+Defines how alerts should be parsed, comes with the following setup:
+
+### [PARSER]
+
+**Name decoy_custom**
+   - the name of the parser. Matches the name defined in the `Parser` field of `fluent-bit.conf`
+
+**Format regex**
+   - says that the parser works with the regular expression plugin
+
+**Regex  "content": (?<alert>\{.*?\})**
+   - the format of the regular expression: the alert content will be retrieved from the "content" part of the JSON content received from the agent.
+
+# The agent
+
+The fluent-bit agent (named Fluentd) is attached to the Proxy, so that each output sent to the proxy logs gets forwarded to the fluent-bit instance. The instance then decides to keep the event (if it's an alert) or not (otherwise).
+
+An agent is attached to the Proxy via the following docker-compose.yaml configuration lines:
+
+```
+logging:
+  driver: fluentd
+```
