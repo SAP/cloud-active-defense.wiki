@@ -36,4 +36,5 @@ Cloud active defense is primarily a WASM plugin for Envoy. All the source code i
 
   * [[General structure|GeneralCodeStructure]]: The main activity flow: request headers, request body, response headers, response body
   * [[Build]]: How to (re)build the WASM plugin from source
+  * [[Fluentbit]]: How to fetch and forward alerts
   * [[Limitations]]: Limitations of WASM and of Envoy
