@@ -3,25 +3,27 @@
 By default, alerts are sent to the docker console. A typical alert looks as follows:
 
 ```
-!!!!! ALERT !!!!! DECOY TRIGGERED !!!!!
 {
-  "Time": 1711702165,
-  "RequestID": "f8cca6f7-e382-41a0-bfc5-3ca9bd4a11d2",
-  "DestinationIP": "172.21.0.4:8000",
-  "Url": "localhost:8000",
-  "Server": "",
-  "SourceIP": "172.21.0.1:36370",
-  "Authenticated": true,
-  "Session": "c32272b9-99d8-4687-b57e-a606952ae870",
-  "Username": "Bob",
-  "Useragent": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:123.0) Gecko/20100101 Firefox/123.0",
-  "Path": "/",
-  "Method": "GET",
-  "DecoyType": "KeyValueModified ",
-  "DecoyKey": "role",
-  "DecoyExpectedValue": "user",
-  "DecoyInjectedValue": "admin",
-  "Severity": "HIGH"
+  "alert": true,
+  "content": {
+    "Time": 1715956535,
+    "RequestID": "f916b220-3c2c-493d-9ff4-a543bc39816c",
+    "DestinationIP": "172.19.0.5:8000",
+    "Url": "localhost:8000",
+    "Server": "myapp",
+    "SourceIP": "172.19.0.1:35692",
+    "Authenticated": true,
+    "Session": "c32272b9-99d8-4687-b57e-a606952ae870",
+    "Username": "Bob",
+    "Useragent": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:125.0) Gecko/20100101 Firefox/125.0",
+    "Path": "/",
+    "Method": "GET",
+    "DecoyType": "KeyValueModified",
+    "DecoyKey": "role",
+    "DecoyExpectedValue": "user",
+    "DecoyInjectedValue": "admin",
+    "Severity": "HIGH"
+  }
 }
 ```
 
@@ -97,3 +99,7 @@ The received decoy value, as sent by the user. Will be set for KeyValueModified 
 ## Severity
 The alert severity, can be LOW, MEDIUM or HIGH.
 > useful for prioritization.
+
+# Alert management
+
+Alerts are sent by the proxy container and displayed in the console. These alerts can be forwarded to a SIEM of your choice for proper monitoring or auditing. To facilitate this effort, we provide the following configuration, which leverages a Fluent-Bit agent. The agent forwards the alerts to a Fluent-Bit container, which displays the result in its own console. How events consumed by Fluent-Bit can be sent to another system is off-topic for this project. If you're not sure how to proceed, please refer to [Fluent-Bit's documentation](https://docs.fluentbit.io/manual).
