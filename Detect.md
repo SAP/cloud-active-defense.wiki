@@ -50,7 +50,6 @@ If you expect POST parameters, it is more efficient to search in `postParam` spe
 Let's complete our example with a typical alert section:
 
 ```
-{
 "detect": {
   "seek": {
     "inRequest": ".*",
@@ -63,7 +62,7 @@ Let's complete our example with a typical alert section:
   }
 }
 ```
-Whenever the key of the decoy is found, the different alert rules will be reviewed. Upon a match, a "LOW" security alert will be sent to the console.
+Whenever the key of the decoy is found, the different alert rules will be reviewed. Upon a match, a security alert will be sent to the console. The format of these alerts is detailed in the [[Alert]] section.
 
 ## severity
 
@@ -104,3 +103,116 @@ Can be set to false (default) or to true. An alert will be raised in the followi
   * the decoy `key` was not found
 
 This use-case can be used to detect the absence of a parameter which is required by the UI but was obviously removed by the attacker (such as the 'password' field in an attempt to trigger an access control bypass).
+
+# respond
+
+Let's further add a typical respond section:
+
+```
+"detect": {
+  "seek": {
+    "inRequest": ".*",
+    "withVerb": "GET",
+    "in": "url"
+  },
+  "alert": {
+    "severity": "LOW",
+    "whenModified": true
+  },
+  "respond": [{
+    "source": "ip,userAgent",
+    "behavior": throttle,
+    "property": "3-7",
+    "delay": "120s",
+    "duration": "24h"
+  }]
+}
+```
+Whenever the key of the decoy is found, the different respond rules will be reviewed. Upon a match, a respond event will be sent to the console. The format of these events is detailed in the [[Respond]] section. The proxy will further enforce the corresponding response upon receiving future matching requests (e.g. matching in the specified combination of IP address, user agent and session token)
+
+It is possible to configure a global responses in the `config-default.json` file. If a 'respond' section is configured in the decoy, then this response will be enforced instead of the global one. For details, please refer to the general [[Respond]] section. The format of a global response is the same as for a decoy:
+
+```
+"respond": [{
+  "source": "ip,userAgent",
+  "behavior": throttle,
+  "property": "3-7",
+  "delay": "120s",
+  "duration": "24h"
+}]
+```
+
+**Please note that the 'respond' section is an array**, as it can be useful to set different responses depending on the available information. One might want to `divert` based on the session value, and to `throttle` based on IP and user agent value, for example.
+
+## source
+
+Can be one of: "ip", "userAgent", "session", "ip,userAgent", "ip,session", "userAgent,session", "ip,userAgent,session". Defines what to look for in subsequent request(s). This field is mandatory.
+
+### ip
+
+The response behavior will be applied to alls requests coming from the specified IP address. Can be effective to catch different tools used by the same attacker on the same machine (e.g. one web browser and one python script used in parallel). Can lead to false positives if the attacker is behind a proxy also used by legitimate users (such as a corporate proxy). The response may be escaped by attacking from another machine or through a different VPN.
+
+### userAgent
+
+The response behavior will be applied to alls requests coming from the specified user agent. Can be effective to catch attackers when using the IP address is ill-advised. Can lead to false positives if the user agent is a popular one, also used by legitimate users. The response can be escaped by using another browser or by spoofing the user agent.
+
+
+### session
+
+The response behavior will be applied to alls requests coming with the specified session token. This is the most effective way to catch the attacker and not anyone else. In theory, cannot lead to false positives as session tokens are supposed to be unique. Requires the attacker to already be authenticated. Can be escaped by logging out and logging in again as this will change the session token.
+
+### ip,userAgent
+
+The response behavior will be applied to alls requests coming from the specified IP / user agent combination. Avoids most of the false positives issues with 'ip' and 'userAgent' single options, as now the only risk is to catch a legitimate user behind the same proxy and using the exact same browser version. Can be escaped by using a second browser or by attacking through a VPN with a different IP address.
+
+### ip,session
+
+The response behavior will be applied to alls requests coming from the specified IP / session combination. If the session token is unique, this does not add anything to catching only on 'session'. May even be inferior if the attacker switched VPN address and resumes with the active session. This option is offered to support applications where session tokens are not unique.
+
+### userAgent,session
+
+The response behavior will be applied to alls requests coming from the specified user agent / session combination. If the session token is unique, this does not add anything to catching only on 'session'. May even be inferior if the attacker copies the active session token to a secondary tool such as a python script. This option is offered to support applications where session tokens are not unique.
+
+
+### ip,userAgent,session
+
+The response behavior will be applied to alls requests coming from the specified ip / user agent / session combination. If the session token is unique, this does not add anything to catching only on 'session'. Comes with the drawbacks of the "ip,session" and "userAgent,session" options. This option is offered to support applications where session tokens are not unique.
+
+## behavior
+
+Can be one of: divert, error, drop, throttle. What will happen to requests matching with what is specified in the `source` field. This field is mandatory.
+
+### divert (experimental)
+
+The matching requests will be re-routed to another application, named 'clone'. *This feature is experimental.* In the demo mode, the user will be shown a page telling 'Clone' instead of 'Welcome'. This diversion can be used to redirect the attacker to a honeypot mimicking the real application.
+
+If you have a properly set 'clone' application, diversion is the best possible answer to keep blurring the lines between what is real and what is not. You may set your clone application as a copy of the real application, but without any user, meaning all login requests will fail. If you log these requests, you may detect there valid, stolen usernames and passwords.
+
+### error (experimental)
+
+The matching requests will be replied with an Error 500 response, mimicking a server error. Currently there is no way to customize this response message, meaning that an attacker may realize that the answer is a fake one.
+
+Can be an effective response, especially coupled with throttling, to pretend that the application is not reachable anymore.
+
+### drop
+
+The matching requests will be dropped by the proxy, meaning that they will eventually time out on the client side.
+Can be an effective response, to pretend that the application is not responding anymore.
+
+### throttle
+
+The matching requests will be throttled, meaning that the proxy will wait a specified amount of time before replying back. The attacker may believe that the application is under heavy load.
+
+Can be an effective response, especially coupled with error, to pretend that the application is not reachable anymore. Can also be used to slow-down probing.
+
+## property
+
+`property` is a value aimed at tuning the `response` option. At the moment, `property` is only taken into account if the `response` is set to "throttle". Property can be in the form of an integer, specifying the number of seconds to wait, or in the form of two integers separated by a '-' sign, specifying a range of seconds to wait, chosen at random. '3' will throttle all requests by 3 seconds. '0-5' will throttle all requests by a number of seconds which can range from 0 (no throttling for that request) to 5 seconds. If not specified, the default throttling will be "30-120".
+
+## delay
+
+Can be one of: "now", "XXs", "YYm", "ZZh". The number of seconds / minutes / hours to wait before applying the response. It is useful to set a delay so that the attacker cannot easily understand which action lead to detection. This can be defeated by the attacker if several minutes are spent between each request, but this dramatically slows down attacks, which is good for defense. It is also possible to set more than one response with different delays, for a gradual response (for example: throttle after one minute, reply with a 500 error message after 3 minutes). If not specified, the delay will be set to "now" (zero second).
+
+## duration
+
+Can be one of: "XXs", "YYm", "ZZh", "forever". The number of seconds / minutes / hours the response will be applied before expiring. It is useful to set a duration to avoid clogging the block list (as IP addresses and user agents tend to change over time). Can also be a way to deal with false positives. If not specified, the duration will be set to "forever" (never expires).

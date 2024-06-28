@@ -124,8 +124,8 @@ Both keywords behave in the same way, let's explore them with the post-authentic
 ```
 
 In this example, we inject a role=user cookie when these two conditions are met:
-  1- 'whenTrue' condition: there exists a cookie named SESSION in the request, set to any value
-  2- 'whenFalse' condition: there is not already a cookie named role in the request
+1. 'whenTrue' condition: there exists a cookie named SESSION in the request, set to any value
+2. 'whenFalse' condition: there is not already a cookie named role in the request
 
 whenTrue and whenFalse are defined as arrays, meaning that you may define as many positive and negative conditions as required.
 

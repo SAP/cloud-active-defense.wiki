@@ -30,14 +30,19 @@ These tables summarize all supported configuration operations for decoys. Please
 
 # [[detect\|Detect]]
 
-|JSON path|||Values|Regex|Type|Overwrites|Default value|
-|---|---|---|---|---|---|---|---|
-|.seek|.inRequest||endpoint e.g. /login|yes|string|-|none|
-||.inResponse||endpoint e.g. /login|yes|string|-|none|
-||.withVerb||"", GET, POST, UPDATE, DELETE, ...|no|string|-|all verbs|
-||.in||cookie, header, url, getParam, postParam, payload|no|string|-|Mandatory|
-|[[.alert\|Detect#alert]]|.severity||LOW, MEDIUM, HIGH|no|string|-|Mandatory|
-||.whenSeen||true, false|no|bool|-|false|
-||.whenComplete||true, false|no|bool|-|false|
-||.whenModified||true, false|no|bool|-|false|
-||.whenAbsent||true, false|no|bool|-|false|
+|JSON path||Values|Regex|Type|Overwrites|Default value|
+|---|---|---|---|---|---|---|
+|.seek|.inRequest|endpoint e.g. /login|yes|string|-|none|
+||.inResponse|endpoint e.g. /login|yes|string|-|none|
+||.withVerb|"", GET, POST, UPDATE, DELETE, ...|no|string|-|all verbs|
+||.in|cookie, header, url, getParam, postParam, payload|no|string|-|Mandatory|
+|[[.alert\|Detect#alert]]|.severity|LOW, MEDIUM, HIGH|no|string|-|Mandatory|
+||.whenSeen|true, false|no|bool|-|false|
+||.whenComplete|true, false|no|bool|-|false|
+||.whenModified|true, false|no|bool|-|false|
+||.whenAbsent|true, false|no|bool|-|false|
+|[[.respond\|Detect#respond[{}]]]|.source|"ip", "userAgent", "session", "ip,userAgent", "ip,session", "ip,userAgent,session"|no|string|-|Mandatory if .respond is set|
+||.behavior|divert, error, drop, throttle|no|string|-|"clone" (divert), "500" (error), "30-120" (throttle)|
+||.property|XX (seconds) or XX-YY (range, in seconds)|no|int or string|throttle default|none|
+||.delay|now, XXs, YYm, ZZh|no|string|-|now|
+||.duration|forever, XXs, YYm, ZZh|no|string|-|forever|

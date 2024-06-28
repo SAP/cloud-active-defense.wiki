@@ -1,5 +1,7 @@
 # Alert format
 
+Alert events are configured as described in the [[Detect|Detect#alert]] section.
+
 By default, alerts are sent to the docker console. A typical alert looks as follows:
 
 ```

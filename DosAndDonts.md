@@ -47,9 +47,18 @@ The injection and detection can be two elements completely separated. You may fo
 # Test, test, test
 Cloud active defense can inject anything into any HTTP response. This means that you can inject javascript code that will be executed on the user's browser, and that you can completely modify the layout and content of what is shown to the user. Be careful not to confuse your real users and be careful not to break the UI. Injecting a single character at a bad position can possibly mess up the full user experience.
 
-We recommend that you run your tests on the normal application, then that you test it again with the deployed decoys. All tests should pass again - and zero alert should be triggered.
+When working on new decoys, do as follows:
+* add to your `whenTrue` clauses a check whether the request comes with a `tester=<your-name>` cookie
+* when trying out the decoy, attach a `tester=<your-name>` cookie to your requests
+* once satisfied with the behavior of the decoy, remove this `whenTrue` clause, effectively releasing the decoy to the public
+
+We recommend that you run your integration tests on the normal application (e.g. without decoys), then that you test it again with the deployed decoys. Since they are supposed to be about normal application usage, all tests should pass again - and zero alert should be triggered.
 
 # Think about alert response
 It's up to you to decide what to do when an alert is triggered. If you ban the IP address immediately, this might let the attacker understand what triggered the ban - and thus identify a decoy. An alternative is to wait for a random amount of time before banning, and/or, since the alert is sent in real time, to look at all logs received from this IP address (including application logs and security logs) for traces of a possible successful intrusion (such as a successful login).
 
 If there is an authenticated user identified when the alert is triggered, you will want to contact the user and to ask for a password reset.
+
+Be careful as well with automated response. Blocking the ip address of a corporate VPN can block legitimate users using the same VPN. Blocking based on the ip address and on the user-agent can remediate this issue, but then an attacker using two different browsers or spoofing the user-agent will be able to work around the ban. You may want to restrict automated response to authenticated requests only and leverage the session token instead.
+
+In any case, all alerts should be actively monitored and followed-up on, including alerts for which an automated response is in place. Using an automated response will help you gain some time, but you will always want to correlate the alerts to your network and application logs to get a global picture of what is at stake and of what damage might already have been done.

@@ -11,6 +11,8 @@ This 'config' file is used to provide metadata to the proxy, namely used in aler
   * [[Session]]: How to retrieve the protected application's session token
   * [[Username]]: How to retrieve the username of the currently connected user
   * [[Server]]: What is the server name of the protected application
+  * [[Respond|Detect#respond]]: Which _default_ response behavior to adopt when an attack is detected. Superseded by decoy's **respond** parameters.
+  * [[BlocklistReload]]: How often to reload the current blocklist
 
 ## Decoy Configuration guide
 
@@ -26,10 +28,12 @@ Decoys are powerful but can also break the UI if used without care. The followin
     * [[Inject]]: How injection (url, headers, cookies, body) of decoys works
     * [[Detect]]: How detection works
     * [[Alert|Detect#alert]]: When should an alert be sent
+    * [[Respond|Detect#respond]]: How should the application behave against attackers
   * [[Alert management|Alert]]: Management and configuration of sent alerts
   * [[Dos and don'ts|DosAndDonts]]: What makes a good decoy, what makes a bad decoy, what can break
   * [[Summary|DecoyStructureSummary]]: All configuration options at a glance
-  * [[Examples]]: Collection of decoys and detection rules to get you inspired
+  * [[Examples]]: A methodology to design your own decoys, exemplified.
+    * [[Catalog]]: Collection of decoys and detection rules to get you inspired
 
 ## Developer Guide
 Cloud active defense is primarily a WASM plugin for Envoy. All the source code is provided so that you can rebuild the plugin by yourself and create enhancements. The following sections will cover the main logic of the code and what it can and cannot do.
