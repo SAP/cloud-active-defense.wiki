@@ -195,7 +195,7 @@ Idea: an API is used for sending backup requests. The code is not used anymore b
           "whenSeen": true
       }
     }
-  },
+  }
 ```
 
 
@@ -272,8 +272,6 @@ Idea: the login web form will refuse to be submitted if the username is not a UR
 
 - Injection: nothing
 - Detection: the format of the submitted username as POST payload violates the client-side rule.
-
-//TODO: FIXME
 
 ```
   {
