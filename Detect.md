@@ -184,9 +184,11 @@ Can be one of: divert, error, drop, throttle. What will happen to requests match
 
 ### divert (experimental)
 
-The matching requests will be re-routed to another application, named 'clone'. *This feature is experimental.* In the demo mode, the user will be shown a page telling 'Clone' instead of 'Welcome'. This diversion can be used to redirect the attacker to a honeypot mimicking the real application.
+The matching requests will be re-routed to another application, either the 'clone' or the 'exhaust'. *This feature is experimental.* In the demo mode, the user will be shown a page telling 'Clone' or 'Exhaust' instead of 'Welcome'. This diversion can be used to redirect the attacker to a honeypot mimicking the real application.
 
-If you have a properly set 'clone' application, diversion is the best possible answer to keep blurring the lines between what is real and what is not. You may set your clone application as a copy of the real application, but without any user, meaning all login requests will fail. If you log these requests, you may detect there valid, stolen usernames and passwords.
+All diverted requests are by essence malicious and should thus be logged with maximal verbosity, including POST parameters, including submitted passwords. An attacker may try each and every collected credential to see which ones work, logging them is your chance to determine which credentials were successfully stolen.
+
+For more details, refer to the [[Divert]] section.
 
 ### error (experimental)
 

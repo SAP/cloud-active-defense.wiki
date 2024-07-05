@@ -12,6 +12,7 @@
     * [[Detect]]
       * [[Alert|Detect#alert]]
       * [[Respond|Detect#respond]]
+        * [[Divert]]
     * [[Alert events|Alert]]
     * [[Response events|Respond]]
     * [[Dos and don'ts|DosAndDonts]]

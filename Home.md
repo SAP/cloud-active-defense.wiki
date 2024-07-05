@@ -29,6 +29,7 @@ Decoys are powerful but can also break the UI if used without care. The followin
     * [[Detect]]: How detection works
     * [[Alert|Detect#alert]]: When should an alert be sent
     * [[Respond|Detect#respond]]: How should the application behave against attackers
+      * [[Divert]]: How session diversion, a specific type of response, works
   * [[Alert management|Alert]]: Management and configuration of sent alerts
   * [[Dos and don'ts|DosAndDonts]]: What makes a good decoy, what makes a bad decoy, what can break
   * [[Summary|DecoyStructureSummary]]: All configuration options at a glance
