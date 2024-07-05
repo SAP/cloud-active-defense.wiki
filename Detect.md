@@ -121,7 +121,7 @@ Let's further add a typical respond section:
   },
   "respond": [{
     "source": "ip,userAgent",
-    "behavior": throttle,
+    "behavior": "throttle",
     "property": "3-7",
     "delay": "120s",
     "duration": "24h"
@@ -135,7 +135,7 @@ It is possible to configure a global responses in the `config-default.json` file
 ```
 "respond": [{
   "source": "ip,userAgent",
-  "behavior": throttle,
+  "behavior": "throttle",
   "property": "3-7",
   "delay": "120s",
   "duration": "24h"
