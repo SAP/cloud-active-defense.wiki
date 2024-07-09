@@ -31,6 +31,8 @@ Idea: the application sets a cookie to remember user's preferences. An attacker 
       }
     }
 ```
+[!](https://github.com/SAP/cloud-active-defense/assets/20401195/78920ed3-c52a-467c-a075-211bf7005fe2)
+
 
 # 'Leaked' credentials
 Idea: the application developers use hardcoded credentials to debug the application, and forgot to remove the credentials from the productive version. An attacker may try to login with these credentials, while non-malicious users won't typically look at the application's source code or will refrain from using the credentials.
@@ -70,6 +72,8 @@ Idea: the application developers use hardcoded credentials to debug the applicat
       }
     }
 ```
+[!](https://github.com/SAP/cloud-active-defense/assets/20401195/47318a2e-51ac-4aae-aaf2-4d006434a3aa)
+
 
 # Analytic bot
 Idea: a specific endpoint (/api) is only to be consumed by a certain bot. This bot is recognized as it sends a secret HTTP request header (x-analytics). Again, the developers forgot to remove this information from the productive version. An attacker may try to set this HTTP parameter to impersonate the bot, while non-malicious users will refrain or even not see the instructions in the first place.
@@ -119,6 +123,7 @@ Idea: a specific endpoint (/api) is only to be consumed by a certain bot. This b
       }
     }
 ```
+[!](https://github.com/SAP/cloud-active-defense/assets/20401195/c9fc08a3-721c-4eed-9a19-0c0994fc02ad)
 
 
 # Old server
@@ -159,6 +164,7 @@ Idea: different servers are deployed for different versions. The login page spec
       }
     }
 ```
+[!](https://github.com/SAP/cloud-active-defense/assets/20401195/82b21a2e-1e09-4b74-8d0a-746a86341b14)
 
 
 # Forgotten endpoint
@@ -197,6 +203,7 @@ Idea: an API is used for sending backup requests. The code is not used anymore b
     }
   }
 ```
+[!](https://github.com/SAP/cloud-active-defense/assets/20401195/d79a69f5-b9f4-4fc4-8d86-8d98a516fea2)
 
 
 # Forbidden url
@@ -265,6 +272,7 @@ Idea: the application has an endpoint that should not be crawled by bots. Attack
     }
   }
 ```
+[!](https://github.com/SAP/cloud-active-defense/assets/20401195/6dfb56e2-9598-4260-b3e5-c0a2a8a0b6e0)
 
 
 # Client-side bypass
@@ -293,6 +301,8 @@ Idea: the login web form will refuse to be submitted if the username is not a UR
       }
     }
 ```
+[!](https://github.com/SAP/cloud-active-defense/assets/20401195/84db63b9-2f67-4f36-a3fe-305a4d3210c1)
+
 
 # Hidden source code
 Idea: a developer using a private github repository creates an image in an insecure way. As a consquence, the local .git folder is added to the image and can be harvested to retrieve the source code of the application.
@@ -320,3 +330,4 @@ Please note: non-malicious users won't try to find hidden source code, but certa
       }
     }
 ```
+[!](https://github.com/SAP/cloud-active-defense/assets/20401195/2cd4924f-6903-4b87-a40b-66c29fa29445)
