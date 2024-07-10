@@ -45,6 +45,8 @@ Envoy supports pseudo-headers, these can be used for detection as any other head
 
 If you expect POST parameters, it is more efficient to search in `postParam` specifically rather than in `payload`. Searching in `payload` will work, but will be less efficient. Also, if you use `payload`, the injected value won't show up in the alert (this is due to a technical limitation that we then don't have a clear terminator for the value).
 
+[!](https://github.com/SAP/cloud-active-defense/assets/20401195/c32fe766-1dd8-437f-9055-6b3b14aef51e)
+
 # alert
 
 Let's complete our example with a typical alert section:
@@ -103,6 +105,8 @@ Can be set to false (default) or to true. An alert will be raised in the followi
   * the decoy `key` was not found
 
 This use-case can be used to detect the absence of a parameter which is required by the UI but was obviously removed by the attacker (such as the 'password' field in an attempt to trigger an access control bypass).
+
+[!](https://github.com/SAP/cloud-active-defense/assets/20401195/41c42424-2d69-4af7-b4ce-68be7fbeef7f)
 
 # respond
 
@@ -219,4 +223,4 @@ Can be one of: "now", "XXs", "YYm", "ZZh". The number of seconds / minutes / hou
 
 Can be one of: "XXs", "YYm", "ZZh", "forever". The number of seconds / minutes / hours the response will be applied before expiring. It is useful to set a duration to avoid clogging the block list (as IP addresses and user agents tend to change over time). Can also be a way to deal with false positives. If not specified, the duration will be set to "forever" (never expires).
 
-[!](https://github.com/SAP/cloud-active-defense/assets/20401195/c32fe766-1dd8-437f-9055-6b3b14aef51e)
+[!](https://github.com/SAP/cloud-active-defense/assets/20401195/188e9e33-960f-4ad6-9383-84655d5de6fc)
