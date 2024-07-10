@@ -218,3 +218,5 @@ Can be one of: "now", "XXs", "YYm", "ZZh". The number of seconds / minutes / hou
 ## duration
 
 Can be one of: "XXs", "YYm", "ZZh", "forever". The number of seconds / minutes / hours the response will be applied before expiring. It is useful to set a duration to avoid clogging the block list (as IP addresses and user agents tend to change over time). Can also be a way to deal with false positives. If not specified, the duration will be set to "forever" (never expires).
+
+[!](https://github.com/SAP/cloud-active-defense/assets/20401195/c32fe766-1dd8-437f-9055-6b3b14aef51e)
