@@ -52,3 +52,4 @@ You can have as many decoys as you'd like in a single config file. Just put them
   ]
 }
 ```
+[!](https://github.com/SAP/cloud-active-defense/assets/20401195/19f10584-7a34-44a1-81d9-f0e13d992298)
