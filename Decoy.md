@@ -132,3 +132,5 @@ A dynamic value can be useful in case you don't `inject` the decoy, but only `de
 Finally, the `dynamicKey` can be used instead of the `key`. It is mandatory to have either a key or a dynamicKey, and only one of them should be present.
 
 The dynamic key behaves exactly like a key, except that its content will be treated as a regular expression. It can be useful to put variety in what you inject, for example, as a random URL GUID. As a detection mechanism, it can help detect violations, for example if you expect a URL to contain a certain GUID and if you receive an attempt at a path traversal.
+
+[!](https://github.com/SAP/cloud-active-defense/assets/20401195/0451e5e0-2cfa-4aee-865f-0f0d258824a1)
