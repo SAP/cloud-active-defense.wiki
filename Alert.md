@@ -6,7 +6,7 @@ By default, alerts are sent to the docker console. A typical alert looks as foll
 
 ```
 {
-  "alert": true,
+  "type": "alert",
   "content": {
     "Time": 1715956535,
     "RequestID": "f916b220-3c2c-493d-9ff4-a543bc39816c",

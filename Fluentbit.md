@@ -45,14 +45,17 @@ Filter(s) that process logs between input and output stages.
 
 **First filter**
 
-**Name grep**:
-   - The filter plugin to use, in this case, `grep`. This plugin filters logs based on regular expressions.
+**Name parser**:
+   - The filter plugin to use, in this case, `parser`. This plugin applies a parser to transform log data.
     
 **Match** **\***:
    - Specifies which logs to apply this filter to. `*` means this filter will apply to all logs.
+    
+**Parser decoy_custom**:
+   - The name of the parser to apply, as defined in the `parsers_file` specified earlier. `remove_prefix` is the name of the parser defined in `/fluent-bit/etc/custom_parsers.conf`.
 
-**Regex $log['alert'] true**:
-   - Defines the regular expression to filter logs. This expression will match logs where the `alert` field within the `log` object is set to `true`.
+**Key_Name log**:
+   - Specifies the key within the log record to apply the parser to. `log` is the key where the data to be parsed is located.
 
 **Second filter**
 
@@ -63,10 +66,21 @@ Filter(s) that process logs between input and output stages.
    - Specifies which logs to apply this filter to. `*` means this filter will apply to all logs.
     
 **Parser decoy_custom**:
-   - The name of the parser to apply, as defined in the `parsers_file` specified earlier. `decoy_custom` is the name of the parser defined in `/fluent-bit/etc/custom_parsers.conf`.
+   - The name of the parser to apply, as defined in the `parsers_file` specified earlier. `remove_prefix2` is the name of the parser defined in `/fluent-bit/etc/custom_parsers.conf`.
 
 **Key_Name log**:
    - Specifies the key within the log record to apply the parser to. `log` is the key where the data to be parsed is located.
+
+**Third filter**
+
+**Name grep**:
+   - The filter plugin to use, in this case, `grep`. This plugin filters logs based on regular expressions.
+    
+**Match** **\***:
+   - Specifies which logs to apply this filter to. `*` means this filter will apply to all logs.
+
+**Regex `log \b(type"\s*:\s*"(alert|event|system|debug))\b`**:
+   - Defines the regular expression to filter logs. This expression will match logs where the `type` field within the `log` object is either set to `alert`, `event`, `system` or `debug`.
 
 ## parsers.conf
 
@@ -74,14 +88,27 @@ Defines how alerts should be parsed, comes with the following setup:
 
 ### [PARSER]
 
-**Name decoy_custom**
+**First parser**
+
+**Name remove_prefix**
    - the name of the parser. Matches the name defined in the `Parser` field of `fluent-bit.conf`
 
 **Format regex**
    - says that the parser works with the regular expression plugin
 
-**Regex  "content": (?<alert>\{.*?\})**
-   - the format of the regular expression: the alert content will be retrieved from the "content" part of the JSON content received from the agent.
+**Regex  `^\[.*?\]\s*\[wasm\]\s*\[.*?\]\s*wasm log cookie_plugin:\s*(?<log>.*)$`**
+   - the format of the regular expression: the prefix of each logs set by envoy will be retrieved and removed from the log to keep usefull information only.
+
+**Second parser**
+
+**Name remove_prefix2**
+   - the name of the parser. Matches the name defined in the `Parser` field of `fluent-bit.conf`
+
+**Format regex**
+   - says that the parser works with the regular expression plugin
+
+**Regex  `^\[.*?\]\s*\[wasm\]\s*\[.*?\]\s*wasm log:\s*(?<log>.*)$`**
+   - the format of the regular expression: the variant prefix of each logs set by envoy will be retrieved and removed from the log to keep usefull information only.
 
 # The agent
 
