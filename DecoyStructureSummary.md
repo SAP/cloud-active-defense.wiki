@@ -21,12 +21,12 @@ These tables summarize all supported configuration operations for decoys. Please
 ||.as||cookie, header, body|no|string|-|Mandatory|
 ||.at|.method|character, line, replace, always, before, after|no|string|-|character:-0 (end of line)|
 |||.property|(int) 0 means at start, -4 means 4th backwards from last position. (string) regex to match against.|yes|int or string|-|Mandatory if .method is set|
-|.whenTrue[{}]|.key||yes|string|-|Mandatory if .whenTrue is set|
-||.value||yes|string|-|Mandatory if .key is set|
-||.in|cookie, header, url, getParam, postParam, payload|no|string|-|Mandatory if .key is set|
-|.whenFalse[{}]|.key||yes|string|-|Mandatory if .whenFalse is set|
-||.value||yes|string|-|Mandatory if .key is set|
-||.in|cookie, header, url, getParam, postParam, payload|no|string|-|Mandatory if .key is set|
+|.whenTrue[{}]|.key|||yes|string|-|Mandatory if .whenTrue is set|
+||.value|||yes|string|-|Mandatory if .key is set|
+||.in||cookie, header, url, getParam, postParam, payload|no|string|-|Mandatory if .key is set|
+|.whenFalse[{}]|.key|||yes|string|-|Mandatory if .whenFalse is set|
+||.value|||yes|string|-|Mandatory if .key is set|
+||.in||cookie, header, url, getParam, postParam, payload|no|string|-|Mandatory if .key is set|
 
 # [[detect\|Detect]]
 
