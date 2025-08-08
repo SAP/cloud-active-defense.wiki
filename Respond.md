@@ -2,7 +2,7 @@
 
 Response events are configured as described in the [[Detect|Detect#respond]] section.
 
-By default, response events are sent to the console. A typical event looks as follows:
+By default, response events are sent to the console and to the controlpanel. A typical event looks as follows:
 
 ```
 {
@@ -21,7 +21,7 @@ By default, response events are sent to the console. A typical event looks as fo
 }
 ```
 
-When a decoy is triggered, all relevant 'response' actions are triggered. Irrelevant actions are ignored (for example: actions which shall match on the 'session', where no session is set). These events are also sent to the **configmanager**, which updates the `/data/blocklist/throttlelist.json` file (for 'throttle' behavior) and the `/data/blocklist/blocklist.json` file (for all other behaviors). Details below:
+When a decoy is triggered, all relevant 'response' actions are triggered. Irrelevant actions are ignored (for example: actions which shall match on the 'session', where no session is set). These events are also sent to the **controlpanel**, which updates in the database the throttle list (for 'throttle' behavior) and the block list (for all other behaviors). Details below:
 
 ## Time
 The UTC time at which the alert is triggered, in timestamp format.
@@ -41,7 +41,7 @@ The time which will be spent before the `Behavior` is executed.
 
 ## Duration
 For how long the response will be in place.
-> Once the duration is exceeded, the corresponding response action will be cleaned from the blocklist.json or throttlelist.json file by the configmanager. If the duration is set to 'forever', the only way to remove the response is to manually edit the corresponding json file.
+> Once the duration is exceeded, the corresponding response action will be cleaned from the block list or throttle list by the controlpanel. If the duration is set to 'forever', the only way to remove the response is to manually edit the corresponding action in the database.
 
 ## SourceIP
 The source IP, as resolved by Envoy. Contrarily to the 'alert', contains only the IP address, not the port. If this is set, this means that this IP address will be considered in subsequent requests for defining a match.
@@ -52,5 +52,5 @@ The source user agent, as resolved by Envoy. If this is set, this means that thi
 > useful to debug complaints from users about possible false positives. If the IP address and/or the session parameters are set, then the matching will be done against the combination of those.
 
 ## Session
-The session token, as resolved by Envoy. Retrieved based on the configuration of the **config-default.json** file. If this is set, this means that this session value will be considered in subsequent requests for defining a match.
+The session token, as resolved by Envoy. Retrieved based on the configuration of the **global config**. If this is set, this means that this session value will be considered in subsequent requests for defining a match.
 > useful to debug complaints from users about possible false positives. If the IP address and/or the user agent parameters are set, then the matching will be done against the combination of those.

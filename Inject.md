@@ -16,7 +16,7 @@ This injection should be understood as: "if the user performs a GET /robots.txt 
 
 # inResponse
 
-`inResponse` means that the decoy will be injected in the HTTP response. This being said, the content of `inResponse` corresponds to the URL submitted in the **request**. inResponse is treated as a regular expression - so please note that "/robots.txt" will match a request to "/robots.txt" nut also a request to "/robots.txt/whatever". To restrict the injection to "/robots.txt", then set the content of `inResponse` to "/robots.txt$" To inject the decoy in all responses, you can use ".*" as value. If you omit this parameter then nothing will be injected.
+`inResponse` means that the decoy will be injected in the HTTP response. This being said, the content of `inResponse` corresponds to the URL submitted in the **request**. inResponse is treated as a regular expression - so please note that "/robots.txt" will match a request to "/robots.txt" but also a request to "/robots.txt/whatever". To restrict the injection to "/robots.txt", then set the content of `inResponse` to "/robots.txt$" To inject the decoy in all responses, you can use ".*" as value. If you omit this parameter then nothing will be injected.
 
 # inRequest
 
@@ -53,7 +53,7 @@ Use `withVerb` to filter only certain requests for injection. If you don't speci
 }
 ```
 
-This injection should be understood in the following way: whenever you receive the HTTP response to a GET /robots.txt request, then match what is defined in the property (here: everything across multiple lines, e.g. the full page content) and replace it with the content of the decoy (since this is a request to robots.txt, and revisiting the first example of the README page, you may want to inject this string: `"User-agent: *\nDisallow: /forbidden"`.
+This injection should be understood in the following way: whenever you receive the HTTP response to a GET /robots.txt request, then match what is defined in the property (here: everything across multiple lines, e.g. the full page content) and replace it with the content of the decoy (since this is a request to robots.txt, and revisiting the first example of the README page, you may want to inject this string: `"User-agent: *\nDisallow: /forbidden"`).
 
 In this example, we replace the full content with the content of our decoy. Otherwise the expected 'Cannot GET /robots.txt' content would be visible on screen, breaking the illusion.
 

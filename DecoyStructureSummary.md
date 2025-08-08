@@ -41,7 +41,7 @@ These tables summarize all supported configuration operations for decoys. Please
 ||.whenComplete|true, false|no|bool|-|false|
 ||.whenModified|true, false|no|bool|-|false|
 ||.whenAbsent|true, false|no|bool|-|false|
-|[[.respond\|Detect#respond[{}]]]|.source|"ip", "userAgent", "session", "ip,userAgent", "ip,session", "ip,userAgent,session"|no|string|-|Mandatory if .respond is set|
+|[[.respond[{}]\|Detect#respond]]|.source|"ip", "userAgent", "session", "ip,userAgent", "ip,session", "ip,userAgent,session"|no|string|-|Mandatory if .respond is set|
 ||.behavior|divert, error, drop, throttle|no|string|-|"clone" (divert), "500" (error), "30-120" (throttle)|
 ||.property|XX (seconds) or XX-YY (range, in seconds)|no|int or string|throttle default|none|
 ||.delay|now, XXs, YYm, ZZh|no|string|-|now|

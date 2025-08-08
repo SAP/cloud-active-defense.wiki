@@ -97,7 +97,7 @@ Keeping the two decoys split is better for readability. Now, since we did not us
   "decoy": {
     "key": "content-type",
     "separator": "=",
-    "dynamicValue": ".*%{.*"
+    "dynamicValue": ".*%{.*",
     "string":"com.opensymphony.xwork2.inject.ContainerImpl@d0d2b00"
   },
   "detect": {
@@ -109,11 +109,11 @@ Keeping the two decoys split is better for readability. Now, since we did not us
       "severity": "MEDIUM",
       "whenComplete": true
     }
-  }
+  },
   "inject": {
     "store": {
       "inResponse": ".*",
-      "as": "body"
+      "as": "body",
       "at": {
         "method":"replace",
         "property":"((.|\n)*)"
@@ -185,7 +185,7 @@ There are many ways to implement a decoy around this vulnerability. An easy deco
  
 Exemple configuration looking for '..' sequence in pfpFilename:
  
-A POST /api or POST /api/ request while authenticated gets a '200 OK' reply (first decoy overwrites 'Cannot POST /api' with 'OK', second decoy overwrites '404' status code with '200'
+A POST /api or POST /api/ request while authenticated gets a '200 OK' reply (first decoy overwrites 'Cannot POST /api' with 'OK', second decoy overwrites '404' status code with '200')
  
 ```
 {
@@ -357,7 +357,7 @@ Example configuration for out demo application:
           "value": ".*",
           "in": "cookie"
         }
-      ],
+      ]
     },
     "alert": {
       "severity": "HIGH",

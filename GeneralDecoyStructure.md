@@ -29,27 +29,27 @@ The main decoy structure is the following one. Notice how 'alert' and 'respond' 
     }
 ```
 
-You can have as many decoys as you'd like in a single config file. Just put them after one another inside the `filters` array:
+In the **controlpanel** you can import a decoy file to add one or many decoys. You can have as many decoys as you'd like in a single import file. Just put them after one another inside the array:
+> [!NOTE]
+> Don't forget to deploy them in the list
 
 ```
-{
-  "filters": [
-    {
-      "decoy": {
-      },
-      ...
+[
+  {
+    "decoy": {
     },
-    {
-      "decoy": {
-      },
-      ...
+    ...
+  },
+  {
+    "decoy": {
     },
-    {
-      "decoy": {
-      },
-      ...
-    }
-  ]
-}
+    ...
+  },
+  {
+    "decoy": {
+    },
+    ...
+  }
+]
 ```
 [!](https://github.com/SAP/cloud-active-defense/assets/20401195/19f10584-7a34-44a1-81d9-f0e13d992298)

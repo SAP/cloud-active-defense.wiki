@@ -134,7 +134,7 @@ Let's further add a typical respond section:
 ```
 Whenever the key of the decoy is found, the different respond rules will be reviewed. Upon a match, a respond event will be sent to the console. The format of these events is detailed in the [[Respond]] section. The proxy will further enforce the corresponding response upon receiving future matching requests (e.g. matching in the specified combination of IP address, user agent and session token)
 
-It is possible to configure a global responses in the `config-default.json` file. If a 'respond' section is configured in the decoy, then this response will be enforced instead of the global one. For details, please refer to the general [[Respond]] section. The format of a global response is the same as for a decoy:
+It is possible to configure a global responses in the **global config**. If a 'respond' section is configured in the decoy, then this response will be enforced instead of the global one. For details, please refer to the general [[Respond]] section. The format of a global response is the same as for a decoy:
 
 ```
 "respond": [{

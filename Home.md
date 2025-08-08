@@ -4,9 +4,9 @@ _This wiki is work in progress, parts may still be under construction_
 
 ## Main Configuration guide
 
-This section covers the content of the 'config' JSON file. Unless a specific configuration file is found for the target application, the proxy will use the content of the `config-default.json` file located at `/cloudactivedefense/configmanager/`. See the [[Developer Guide|GeneralCodeStructure]] for more details.
+This section covers the content of the 'global config'. Unless a specific configuration file is found for the target application, the proxy will use the last configuration that it found previously. See the [[Developer Guide|GeneralCodeStructure]] for more details.
 
-This 'config' file is used to provide metadata to the proxy, namely used in alert messages. It is easier to introduce the content of this file prior to explaining how decoys are configured, but feel free to ignore this section if you're just learning about how decoys work, it will always be time to come back to this section later.
+This 'global config' is used to provide metadata to the proxy, namely used in alert messages. It is easier to introduce the content of this configuration prior to explaining how decoys are configured, but feel free to ignore this section if you're just learning about how decoys work, it will always be time to come back to this section later.
 
   * [[Session]]: How to retrieve the protected application's session token
   * [[Username]]: How to retrieve the username of the currently connected user
@@ -16,9 +16,9 @@ This 'config' file is used to provide metadata to the proxy, namely used in aler
 
 ## Decoy Configuration guide
 
-Cloud active defense is about blending deceptive decoys into web applications, and about detecting decoy interaction. Decoys are defined in the 'cad' (Cloud Active Defense) JSON file read and applied every few minutes. Unless a specific configuration file is found for the target application, the proxy will use the content of the `cad-default.json` file located at `/cloudactivedefense/configmanager/`. See the [[Developer Guide|GeneralCodeStructure]] for more details.
+Cloud active defense is about blending deceptive decoys into web applications, and about detecting decoy interaction. Decoys are defined in the 'Controlpanel' and are applied every few minutes. Unless a specific configuration is found for the target application, the proxy will use the last configuration that it found previously. See the [[Developer Guide|GeneralCodeStructure]] for more details.
 
-This 'cad' file is the core of the solution, as it is used to configure the shape and behavior of decoys.
+This Controlpanel is the core of the solution, as it is used to configure the shape and behavior of decoys.
 
 Decoys are powerful but can also break the UI if used without care. The following sections detail how to properly create them.
 

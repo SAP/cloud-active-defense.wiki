@@ -55,7 +55,6 @@ apt install docker-compose -y
 
 The main test script will do the following:
   * re-build the docker images with some modifications for test purposes
-    * such as running configmanager as root to allow the overwriting of config files
     * such as exposing myapp on port 3000 for direct access
   * run cloud active defense in demo mode
   * run all tests located in tests/tests

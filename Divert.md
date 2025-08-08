@@ -8,48 +8,33 @@ Where traditional honeypots are waiting to be discovered, here the honeypot is d
 # Testing diversion
 Let's start by checking how diversion works.
 
-Use the following configuration in `cad-default.json`:
+Import the following configuration from `examples/diversion-test-decoy.json`:
 
 ```
-{
-  "filters": [
-    {
-      "decoy": {
-        "key": "x-cloud-active-defense",
-        "separator": "=",
-        "value": "ACTIVE"
-      },
-      "inject": {
-        "store": {
-          "inResponse": ".*",
-          "as": "header"
-        }
-      }
+[
+  {
+  "decoy": {
+    "key": "/forbidden"
+  },
+  "detect": {
+    "seek": {
+      "inRequest": ".*",
+      "withVerb": "GET",
+      "in": "url"
     },
-    {
-    "decoy": {
-      "key": "/forbidden"
-    },
-    "detect": {
-      "seek": {
-        "inRequest": ".*",
-        "withVerb": "GET",
-        "in": "url"
+      "alert": {
+        "severity": "LOW",
+        "whenSeen": true
       },
-        "alert": {
-          "severity": "LOW",
-          "whenSeen": true
-        },
-          "respond": [{
-          "source": "ip",
-          "behavior": "divert",
-          "delay": "now",
-          "duration": "1m"
-        }]
-      }
+        "respond": [{
+        "source": "ip",
+        "behavior": "divert",
+        "delay": "now",
+        "duration": "1m"
+      }]
     }
-  ]
-}
+  }
+]
 ```
 
 ## Divert to Exhaust

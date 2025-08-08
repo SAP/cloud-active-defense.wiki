@@ -1,6 +1,6 @@
 Cloud active defense is compiled from Go into WASM. WASM is considered embedded code, meaning that not all Go features can be used. Namely, Go has a JSON parser but does not have JSON encoding. Check [this page](https://tinygo.org/docs/reference/lang-support/stdlib/) for a list of supported and unsupported Go packages.
 
-Envoy cannot read from the file system. To fetch data at runtime, you have to rely on a solution such as performing an asynchronous HTTP call. This is one of the reasons why we had to add a **configmanager**.
+Envoy cannot read from the file system. To fetch data at runtime, you have to rely on a solution such as performing an asynchronous HTTP call. This is one of the reasons why we had to add the **controlpanel** to manage decoys.
 
 There might be some side effect depending on the order in which you apply decoys. For example, if you replace some HTML content with something else, and that a second decoy uses the original HTML content in its 'inject' regular expression, that second one might not trigger.
 

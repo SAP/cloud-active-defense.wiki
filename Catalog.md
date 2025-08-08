@@ -1,4 +1,5 @@
 Ready-to-use decoy ideas.
+Import files can be found for all of those decoys in `examples` folder
 
 # Cookie tampering
 Idea: the application sets a cookie to remember user's preferences. An attacker may probe the cookie value to possibly escalate privileges or to trigger an injection, while non-malicious users typically ignore cookies or just delete cookies.
