@@ -5,6 +5,7 @@
     * [[Server]]
     * [[Respond]]
     * [[BlocklistReload]]
+    * [[ConfigReload]]
   * Decoy Configuration guide
     * [[General structure|GeneralDecoyStructure]]
     * [[Decoy]]
